@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin — Edit Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="admin-body">
+
+<nav class="site-nav">
+  <div class="wrap admin-nav-wrap">
+    <a href="index.html" class="brand">← Back to portfolio</a>
+    <div class="admin-nav-actions">
+      <span id="save-indicator" class="save-indicator"></span>
+      <button class="btn" id="btn-reset">Reset to defaults</button>
+      <button class="btn" id="btn-import">Import JSON</button>
+      <button class="btn primary" id="btn-export">Export data.js</button>
+    </div>
+  </div>
+</nav>
+
+<header class="admin-hero">
+  <div class="wrap">
+    <p class="eyebrow">Admin panel</p>
+    <h1>Edit your portfolio</h1>
+    <p class="admin-hero-lede">
+      Changes save automatically to this browser (so you can preview them live), but they only become
+      public once you export the updated file and commit it to GitHub. See the
+      <a href="#howto">how it works</a> section below.
+    </p>
+  </div>
+</header>
+
+<main class="wrap admin-main">
+
+  <section class="admin-section" id="sec-profile">
+    <h2>Profile</h2>
+    <div class="form-grid" id="form-profile"></div>
+  </section>
+
+  <section class="admin-section" id="sec-socials">
+    <h2>Social links</h2>
+    <div id="list-socials" class="repeater"></div>
+    <button class="btn add-btn" data-add="socials">+ Add social link</button>
+  </section>
+
+  <section class="admin-section" id="sec-about">
+    <h2>About</h2>
+    <div class="form-grid" id="form-about"></div>
+  </section>
+
+  <section class="admin-section" id="sec-skills">
+    <h2>Skills</h2>
+    <div id="list-skills" class="repeater"></div>
+    <button class="btn add-btn" data-add="skills">+ Add skill category</button>
+  </section>
+
+  <section class="admin-section" id="sec-experience">
+    <h2>Experience</h2>
+    <div id="list-experience" class="repeater"></div>
+    <button class="btn add-btn" data-add="experience">+ Add role</button>
+  </section>
+
+  <section class="admin-section" id="sec-education">
+    <h2>Education</h2>
+    <div id="list-education" class="repeater"></div>
+    <button class="btn add-btn" data-add="education">+ Add education entry</button>
+  </section>
+
+  <section class="admin-section" id="sec-training">
+    <h2>Training / certifications</h2>
+    <div id="list-training" class="repeater"></div>
+    <button class="btn add-btn" data-add="training">+ Add training entry</button>
+  </section>
+
+  <section class="admin-section" id="sec-projects">
+    <h2>Projects</h2>
+    <div id="list-projects" class="repeater"></div>
+    <button class="btn add-btn" data-add="projects">+ Add project</button>
+  </section>
+
+  <section class="admin-section" id="sec-languages">
+    <h2>Languages</h2>
+    <div id="list-languages" class="repeater"></div>
+    <button class="btn add-btn" data-add="languages">+ Add language</button>
+  </section>
+
+  <section class="admin-section" id="sec-interests">
+    <h2>Interests</h2>
+    <div id="list-interests" class="repeater"></div>
+    <button class="btn add-btn" data-add="interests">+ Add interest</button>
+  </section>
+
+  <section class="admin-section" id="howto">
+    <h2>How this admin panel works</h2>
+    <div class="howto-box">
+      <ol>
+        <li><strong>Edit</strong> any field above — changes are saved to this browser automatically (local preview only).</li>
+        <li>Click <strong>"← Back to portfolio"</strong> any time to see your edits live in this browser.</li>
+        <li>When you're happy with the changes, click <strong>"Export data.js"</strong> to download the updated data file.</li>
+        <li>Replace the old <code>js/data.js</code> file in your project with the downloaded one.</li>
+        <li>Commit and push to GitHub — your live GitHub Pages site will update with the new content.</li>
+      </ol>
+      <p class="howto-note">
+        Note: because GitHub Pages only serves static files, there's no server-side database — the browser
+        auto-save is just a convenience for local preview. Exporting and re-committing <code>data.js</code>
+        is what actually publishes your changes for everyone else.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<input type="file" id="file-import" accept="application/json" style="display:none" />
+
+<script src="js/data.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
